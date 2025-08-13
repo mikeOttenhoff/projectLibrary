@@ -1,0 +1,123 @@
+const body = document.querySelector("body");
+const myLibary = [];
+
+const newBookButton = document.createElement("button");
+newBookButton.classList.add("newBookBtn");
+newBookButton.textContent = "Add new book";
+body.append(newBookButton);
+
+newBookButton.addEventListener("click", function () {
+  const bookFormContainer = document.createElement("div");
+  bookFormContainer.classList.add("newBook_form");
+  const form = document.createElement("form");
+  form.classList.add("form");
+
+  const form_element_input = function (name, type, value = "") {
+    const form_element = document.createElement("div");
+
+    let newLabel = document.createElement("label");
+    newLabel.htmlFor = name;
+    newLabel.textContent = name.replace(/([A-Z])/g, " $1").toLowerCase();
+
+    let newInput = document.createElement("input");
+    newInput.type = type;
+    newInput.name = name;
+    newInput.id = name;
+    newInput.value = value;
+
+    form_element.append(newLabel, newInput);
+    return form_element;
+  };
+
+  form.append(
+    form_element_input("name", "text"),
+    form_element_input("author", "text"),
+    form_element_input("publicationDate"),
+    form_element_input("pages", "text"),
+    form_element_input("bookRead", "checkbox"),
+    form_element_input("submit", "submit", "submit")
+  );
+
+  bookFormContainer.append(form);
+  body.append(bookFormContainer);
+});
+
+// temporary push of 2 book to see cards
+const theHobbit = {
+  name: "The Hobbit, or There and Back Again",
+  author: "J.R.R. Tolkien",
+  publicationDate: new Date(1937, 8, 21).toLocaleDateString(),
+  pages: 310,
+  bookRead: true,
+  id: crypto.randomUUID(),
+};
+
+const liesOfLockeLomora = {
+  name: "The Lies of Locke Lamora",
+  author: "Scott Lynch",
+  publicationDate: new Date(2006, 5, 27).toLocaleDateString(),
+  pages: 499,
+  bookRead: true,
+  id: crypto.randomUUID(),
+};
+
+myLibary.push(theHobbit);
+myLibary.push(liesOfLockeLomora);
+
+const Book = function (name, author, publicationDate, pages, bookRead, id) {
+  this.name = name;
+  this.author = author;
+  this.publicationDate = publicationDate;
+  this.pages = pages;
+  this.bookRead = bookRead;
+  this.id = id;
+};
+
+// const addBookToLibrary = function (
+//   name,
+//   author,
+//   publicationDate,
+//   pages,
+//   bookRead,
+//   id
+// ) {
+//   new Book();
+// };
+
+const createBookElement = function (newBook) {
+  //card container
+  const bookCard = document.createElement("div");
+  bookCard.classList.add("card");
+  //Name
+  const bookName = document.createElement("h2");
+  bookName.classList.add("book_name");
+  bookName.textContent = newBook.name;
+  //Author
+  const bookAuthor = document.createElement("h3");
+  bookAuthor.classList.add("book_author");
+  bookAuthor.textContent = newBook.author;
+  //Publication Date
+  const publicationDate = document.createElement("p");
+  publicationDate.classList.add("book_publicationDate");
+  publicationDate.textContent = newBook.publicationDate;
+  //Pages
+  const pages = document.createElement("p");
+  pages.classList.add("book_pages");
+  pages.textContent = newBook.pages;
+  //BookRead
+  const bookRead = document.createElement("p");
+  bookRead.classList.add("book_bookRead");
+  bookRead.textContent = newBook.bookRead;
+  //ID
+  const id = document.createElement("p");
+  id.classList.add("book_id");
+  id.textContent = newBook.id;
+  //Appending content to card
+  bookCard.append(bookName, bookAuthor, publicationDate, pages, bookRead, id);
+  //Appending content to body (for now)
+  body.append(bookCard);
+};
+
+myLibary.forEach(function (book) {
+  return createBookElement(book);
+});

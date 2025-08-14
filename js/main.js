@@ -1,11 +1,22 @@
 const body = document.querySelector("body");
+const container = document.createElement("section");
+container.classList.add("container");
+body.appendChild(container);
+
+const cardContainer = document.createElement("div");
+cardContainer.classList.add("cardContainer");
+container.append(cardContainer);
+
 const myLibary = [];
 let formData;
 
 const newBookButton = document.createElement("button");
 newBookButton.classList.add("newBookBtn");
 newBookButton.textContent = "Add new book";
-body.append(newBookButton);
+const header = document.createElement("div");
+header.classList.add("header");
+header.append(newBookButton);
+container.append(header);
 
 newBookButton.addEventListener("click", function () {
   const bookFormContainer = document.createElement("div");
@@ -40,7 +51,7 @@ newBookButton.addEventListener("click", function () {
   );
 
   bookFormContainer.append(form);
-  body.append(bookFormContainer);
+  container.append(bookFormContainer);
 
   const classEl = document.querySelector(".form");
   const submitBtn = classEl.lastChild;
@@ -64,7 +75,7 @@ newBookButton.addEventListener("click", function () {
 const createBookElement = function (newBook) {
   //card container
   const bookCard = document.createElement("div");
-  bookCard.classList.add("card");
+  bookCard.classList.add("book");
   //Name
   const bookName = document.createElement("h2");
   bookName.classList.add("book_name");
@@ -80,7 +91,7 @@ const createBookElement = function (newBook) {
   //Pages
   const pages = document.createElement("p");
   pages.classList.add("book_pages");
-  pages.textContent = newBook.pages;
+  pages.textContent = `pages: ${newBook.pages}`;
   //BookRead
   const bookRead = document.createElement("p");
   bookRead.classList.add("book_bookRead");
@@ -88,7 +99,7 @@ const createBookElement = function (newBook) {
   //ID
   const id = document.createElement("p");
   id.classList.add("book_id");
-  id.textContent = newBook.id;
+  id.textContent = `id: ${newBook.id}`;
 
   // Delete Button
   const deleteBtn = document.createElement("button");
@@ -109,7 +120,8 @@ const createBookElement = function (newBook) {
     deleteBtn
   );
   //Appending content to body (for now)
-  body.append(bookCard);
+  cardContainer.append(bookCard);
+  container.append(cardContainer);
 };
 
 // temporary push of 2 book to see cards

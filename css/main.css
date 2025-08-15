@@ -101,8 +101,15 @@ body {
   padding: 1rem;
 }
 .header button {
+  margin-left: 1rem;
   padding: 1rem;
   background-color: grey;
+  cursor: pointer;
+  transform: scale(1) rotate(0deg);
+  transition: transform 300ms ease-in-out;
+}
+.header button:hover {
+  transform: scale(1.2) rotate(2deg);
 }
 
 .cardContainer {
@@ -125,19 +132,32 @@ body {
   min-width: 3rem;
 }
 .book_name {
-  font-size: 4rem;
+  font-size: 5rem;
   font-weight: 300;
-  line-height: 4rem;
+  line-height: 5rem;
   padding-bottom: 1rem;
   border-bottom: solid 1px #000;
 }
 .book_author {
-  font-size: 2rem;
+  font-size: 3rem;
   padding: 0.5rem 0;
 }
+.book_id {
+  font-size: 1rem;
+}
+.book_readDelete {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: 2rem;
+}
 .book_bookRead {
-  width: 2rem;
-  height: 2rem;
+  width: 3rem;
+  height: 3rem;
+}
+.book_deleteBtn {
+  width: 4rem;
+  height: 4rem;
 }
 
 .newBook_form {

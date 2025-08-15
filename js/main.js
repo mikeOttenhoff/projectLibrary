@@ -88,7 +88,8 @@ newBookButton.addEventListener("click", function () {
     }
     myLibary.push(obj);
     createBookElement(obj);
-    // cardContainer.textContent = "";
+    bookFormContainer.remove();
+    darkBg.remove();
   });
 });
 

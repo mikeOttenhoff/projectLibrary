@@ -78,8 +78,7 @@ h6 {
 
 button,
 li,
-a,
-input {
+a {
   all: unset;
 }
 
@@ -136,6 +135,10 @@ body {
   font-size: 2rem;
   padding: 0.5rem 0;
 }
+.book_bookRead {
+  width: 2rem;
+  height: 2rem;
+}
 
 .newBook_form {
   background-color: green;
@@ -145,10 +148,35 @@ body {
   transform: translate(-50%, -50%);
   padding: 3rem;
 }
+.newBook_form form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: center;
+  gap: 1rem;
+}
+.newBook_form form > div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.newBook_form form > div > :first-child {
+  background-color: red;
+}
 .newBook_form input {
   border: solid 1px #000;
+  background-color: rgba(0, 0, 0, 0.2);
+  padding: 0.3rem;
+  margin-left: 0.5rem;
 }
-.newBook_form check-box {
-  border: solid 1px #000;
-  width: 1rem;
+.newBook_form .name,
+.newBook_form .author,
+.newBook_form .pages {
+  grid-column: 1/-1;
+}
+.newBook_form .publicationDate,
+.newBook_form .bookRead {
+  grid-column: span 1;
+}
+.newBook_form .submit {
+  grid-column: 1/-1;
 }

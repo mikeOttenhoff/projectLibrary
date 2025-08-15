@@ -49,6 +49,11 @@ body {
     font-size: 2rem;
     padding: 0.5rem 0;
   }
+  &_bookRead {
+    // outline: 1px solid rgba(0, 0, 0, 0.2);
+    width: 2rem;
+    height: 2rem;
+  }
 }
 
 .newBook_form {
@@ -58,11 +63,37 @@ body {
   top: 50%;
   transform: translate(-50%, -50%);
   padding: 3rem;
+  form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
+    gap: 1rem;
+    & > div {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      & > :first-child {
+        background-color: red;
+      }
+    }
+  }
+
   input {
     border: solid 1px #000;
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 0.3rem;
+    margin-left: 0.5rem;
   }
-  check-box {
-    border: solid 1px #000;
-    width: 1rem;
+  .name,
+  .author,
+  .pages {
+    grid-column: 1/ -1;
+  }
+  .publicationDate,
+  .bookRead {
+    grid-column: span 1;
+  }
+  .submit {
+    grid-column: 1/-1;
   }
 }

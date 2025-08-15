@@ -82,8 +82,9 @@ a {
   all: unset;
 }
 
+/* Color Theme Swatches in RGBA */
 body {
-  background-color: antiquewhite;
+  background-color: rgb(216, 212, 198);
 }
 
 .container {
@@ -97,13 +98,17 @@ body {
 .header {
   grid-column: 1/-1;
   align-self: flex-start;
-  background-color: orange;
+  background-color: rgb(156, 165, 91);
   padding: 1rem;
+  z-index: 100;
+  box-shadow: 1px 2px 0 rgb(0, 0, 0);
 }
 .header button {
   margin-left: 1rem;
   padding: 1rem;
-  background-color: grey;
+  background-color: rgb(33, 42, 89);
+  color: #d9d4c7;
+  border-radius: 0.5rem;
   cursor: pointer;
   transform: scale(1) rotate(0deg);
   transition: transform 300ms ease-in-out;
@@ -120,29 +125,36 @@ body {
   align-items: stretch;
   justify-content: center;
   padding: 1rem;
+  z-index: 100;
 }
 
 .book {
-  background-color: pink;
+  background-color: rgb(198, 195, 195);
+  color: rgb(26, 31, 63);
   padding: 2rem;
-  border-radius: 2rem;
-  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
+  border-radius: 1rem;
+  box-shadow: 1px 2px 0 rgb(0, 0, 0);
   display: flex;
   flex-direction: column;
   min-width: 3rem;
+  z-index: 100;
 }
 .book_name {
   font-size: 5rem;
   font-weight: 300;
   line-height: 5rem;
   padding-bottom: 1rem;
-  border-bottom: solid 1px #000;
+  border-bottom: solid 1px rgb(26, 31, 63);
 }
 .book_author {
   font-size: 3rem;
-  padding: 0.5rem 0;
+  padding: 0.5rem 0 0 0;
+}
+.book_publicationDate {
+  line-height: 1;
 }
 .book_id {
+  margin-top: 0.5rem;
   font-size: 1rem;
 }
 .book_readDelete {
@@ -150,53 +162,104 @@ body {
   align-items: center;
   justify-content: start;
   gap: 2rem;
+  margin: 1rem 0 0 0;
 }
 .book_bookRead {
+  margin-left: -1.2rem;
   width: 3rem;
   height: 3rem;
 }
 .book_deleteBtn {
   width: 4rem;
   height: 4rem;
+  background-color: rgb(26, 31, 63);
+  -webkit-mask: url(../img/trash-can-outline.svg) no-repeat center;
+          mask: url(../img/trash-can-outline.svg) no-repeat center;
 }
 
 .newBook_form {
-  background-color: green;
+  background-color: rgb(26, 31, 63);
+  color: rgb(216, 212, 198);
+  min-width: 27rem;
   position: fixed;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
   padding: 3rem;
+  border-radius: 1rem;
+  z-index: 500;
 }
 .newBook_form form {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   align-items: center;
+  justify-content: start;
   gap: 1rem;
+  position: relative;
 }
 .newBook_form form > div {
   display: flex;
   justify-content: center;
   align-items: center;
 }
-.newBook_form form > div > :first-child {
-  background-color: red;
+.newBook_form label {
+  font-weight: 700;
 }
 .newBook_form input {
-  border: solid 1px #000;
-  background-color: rgba(0, 0, 0, 0.2);
+  border: solid 1px rgb(26, 31, 63);
+  background-color: rgba(255, 255, 255, 0.2);
   padding: 0.3rem;
   margin-left: 0.5rem;
+  border-radius: 0.5rem;
 }
 .newBook_form .name,
 .newBook_form .author,
 .newBook_form .pages {
   grid-column: 1/-1;
 }
+.newBook_form .name input,
+.newBook_form .author input,
+.newBook_form .pages input {
+  width: 100%;
+}
 .newBook_form .publicationDate,
 .newBook_form .bookRead {
   grid-column: span 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: right;
+  line-height: 1.2;
+  font-size: 1rem;
+}
+.newBook_form .publicationDate input,
+.newBook_form .bookRead input {
+  color: rgb(216, 212, 198);
 }
 .newBook_form .submit {
   grid-column: 1/-1;
+}
+.newBook_form .submit input {
+  width: 25%;
+  margin: 0;
+  border: none;
+  color: rgb(216, 212, 198);
+}
+.newBook_form .cancelBtn {
+  width: clamp(1rem, 3vw, 2rem);
+  height: clamp(1rem, 3vw, 2rem);
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background-color: rgb(216, 212, 198);
+  -webkit-mask: url(../img/close-thick.svg) no-repeat center;
+          mask: url(../img/close-thick.svg) no-repeat center;
+}
+
+.darkBg {
+  width: 100vw;
+  height: 100vh;
+  position: fixed;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 200;
 }

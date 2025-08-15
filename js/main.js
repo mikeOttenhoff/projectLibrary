@@ -19,12 +19,18 @@ const cardContainer = document.createElement("div");
 cardContainer.classList.add("cardContainer");
 container.append(cardContainer);
 
+const cancelBtn = document.createElement("a");
+cancelBtn.classList.add("cancelBtn");
+
 newBookButton.addEventListener("click", function () {
   const bookFormContainer = document.createElement("div");
   bookFormContainer.classList.add("newBook_form");
   const form = document.createElement("form");
   form.classList.add("form");
+  const darkBg = document.createElement("div");
+  darkBg.classList.add("darkBg");
 
+  //function to create input elements
   const form_element_input = function (name, type, value = "") {
     const form_element = document.createElement("div");
     form_element.classList.add(name);
@@ -52,20 +58,24 @@ newBookButton.addEventListener("click", function () {
     form_element_input("submit", "submit", "submit")
   );
 
-  bookFormContainer.append(form);
-  container.append(bookFormContainer);
+  bookFormContainer.append(form, cancelBtn);
+  container.append(darkBg, bookFormContainer);
 
   // Removing label elements with the
   const classEl = document.querySelector(".form");
-  const publicationDate = document.querySelector(".publicationDate");
   const submitBtn = classEl.querySelector(".submit");
   submitBtn.firstChild.remove();
-  publicationDate.firstChild.remove();
 
   // Changing text bookRead
   const bookRead = document.querySelector(".bookRead");
   const bookRead_label = bookRead.firstChild;
   bookRead_label.textContent = "Read this book";
+
+  // Cancel btn
+  cancelBtn.addEventListener("click", function () {
+    bookFormContainer.remove();
+    darkBg.remove();
+  });
 
   //form submit code
   form.addEventListener("submit", function (e) {
@@ -78,7 +88,7 @@ newBookButton.addEventListener("click", function () {
     }
     myLibary.push(obj);
     createBookElement(obj);
-    bookFormContainer.remove();
+    // cardContainer.textContent = "";
   });
 });
 
@@ -106,24 +116,27 @@ const createBookElement = function (newBook) {
   const id = document.createElement("p");
   id.classList.add("book_id");
   id.textContent = crypto.randomUUID();
-  console.log(newBook.id);
+  //BookReadLabel
+  const bookReadLabel = document.createElement("label");
+  bookReadLabel.htmlFor = "bookRead";
+  bookReadLabel.textContent = "Read this book";
   //BookRead
   const bookRead = document.createElement("input");
+  bookRead.name = "bookRead";
   bookRead.classList.add("book_bookRead");
   bookRead.type = "checkbox";
   newBook.bookRead ? (bookRead.checked = true) : (bookRead.checked = false);
   // Delete Button
   const deleteBtn = document.createElement("button");
   deleteBtn.classList.add("book_deleteBtn");
-  deleteBtn.innerHTML = `<img src="../img/trash-can-outline.svg" alt="">`;
   deleteBtn.addEventListener("click", function (e) {
-    const currentCard = e.target.parentElement;
-    currentCard.remove();
+    const currentBook = e.target.closest(".book");
+    currentBook.remove();
   });
   //Div for Delete and If read
   const readDelete = document.createElement("div");
   readDelete.classList.add("book_readDelete");
-  readDelete.append(bookRead, deleteBtn);
+  readDelete.append(bookReadLabel, bookRead, deleteBtn);
 
   //Appending content to card
   bookCard.append(bookName, bookAuthor, publicationDate, pages, id, readDelete);
@@ -133,27 +146,27 @@ const createBookElement = function (newBook) {
 };
 
 // temporary push of 2 book to see cards
-const theHobbit = {
-  name: "The Hobbit, or There and Back Again",
-  author: "J.R.R. Tolkien",
-  publicationDate: new Date(1937, 8, 21).toLocaleDateString(),
-  pages: 310,
-  bookRead: true,
-  id: crypto.randomUUID(),
-};
+// const theHobbit = {
+//   name: "The Hobbit, or There and Back Again",
+//   author: "J.R.R. Tolkien",
+//   publicationDate: new Date(1937, 8, 21).toLocaleDateString(),
+//   pages: 310,
+//   bookRead: true,
+//   id: crypto.randomUUID(),
+// };
 
-const liesOfLockeLomora = {
-  name: "The Lies of Locke Lamora",
-  author: "Scott Lynch",
-  publicationDate: new Date(2006, 5, 27).toLocaleDateString(),
-  pages: 499,
-  bookRead: true,
-  id: crypto.randomUUID(),
-};
+// const liesOfLockeLomora = {
+//   name: "The Lies of Locke Lamora",
+//   author: "Scott Lynch",
+//   publicationDate: new Date(2006, 5, 27).toLocaleDateString(),
+//   pages: 499,
+//   bookRead: true,
+//   id: crypto.randomUUID(),
+// };
 
-myLibary.push(theHobbit);
-myLibary.push(liesOfLockeLomora);
+// myLibary.push(theHobbit);
+// myLibary.push(liesOfLockeLomora);
 
-myLibary.forEach(function (book) {
-  return createBookElement(book);
-});
+// myLibary.forEach(function (book) {
+//   return createBookElement(book);
+// });

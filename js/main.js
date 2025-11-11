@@ -44,6 +44,7 @@ newBookButton.addEventListener("click", function () {
     newInput.name = name;
     newInput.id = name;
     newInput.value = value;
+    newInput.required = true;
 
     form_element.append(newLabel, newInput);
     return form_element;
